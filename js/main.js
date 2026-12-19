@@ -113,8 +113,8 @@ function mount() {
     const sidebarItems = [
       renderSkillsCard(skills),
       renderLanguagesCard(languages),
-      renderEducationCard(eduWithPdf),
-      renderCertificationsCard(certsWithPdf),
+      renderEducationCard(eduWithPdf, `${person.firstName} ${person.lastName}`),
+      renderCertificationsCard(certsWithPdf, `${person.firstName} ${person.lastName}`),
       ...(drivingLicenses.length ? [renderLicensesCard(drivingLicenses, mobilityNote)] : []),
     ];
     sidebarItems.forEach(node => sidebarEl.appendChild(node));

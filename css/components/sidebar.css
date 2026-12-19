@@ -219,3 +219,36 @@
 @media print {
   .sidebar { animation: none !important; }
 }
+
+/* ── Documento: título (ver) + botón de descarga ─────────── */
+.doc-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.doc-download {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border: 1px solid var(--color-sand);
+  border-radius: var(--radius-full);
+  background: var(--color-cream);
+  color: var(--color-terracota);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.doc-download svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.doc-download:hover,
+.doc-download:focus-visible {
+  background: var(--color-terracota);
+  color: var(--color-cream);
+}

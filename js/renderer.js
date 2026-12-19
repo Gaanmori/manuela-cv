@@ -46,6 +46,84 @@ function esc(str) {
 
 /* ── Section renderers (Interface Segregation) ────────────── */
 
+/* ── Document (PDF) helpers ───────────────────────────────── */
+
+/**
+ * Turns a base64 data URI into an object URL for a PDF Blob.
+ * @param {string} src  data:application/pdf;base64,...
+ * @returns {string}
+ */
+function pdfObjectUrl(src) {
+  const byteStr = atob(src.split(',')[1]);
+  const bytes   = new Uint8Array(byteStr.length);
+  for (let i = 0; i < byteStr.length; i++) bytes[i] = byteStr.charCodeAt(i);
+  return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+}
+
+/** Opens a PDF in a new tab (browser viewer). */
+function openPdf(src) {
+  const url = pdfObjectUrl(src);
+  window.open(url, '_blank', 'noopener');
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/**
+ * Saves a PDF to disk with a real file name (object URLs shown in the
+ * browser viewer have no name, so downloading from there loses ".pdf").
+ */
+function downloadPdf(src, fileName) {
+  const url = pdfObjectUrl(src);
+  const a   = document.createElement('a');
+  a.href     = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+/** "Cajero/a de Supermercado" → "cajero-a-de-supermercado" */
+function fileSlug(text) {
+  return text
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Builds the clickable title of a document plus its download button.
+ * `pdfSrc` may be one data URI or an array (several files per item).
+ * @param {string}          title
+ * @param {string|string[]} pdfSrc
+ * @param {string}          ownerName  used in the downloaded file name
+ * @returns {HTMLElement}
+ */
+function renderDocTitle(title, pdfSrc, ownerName) {
+  const sources = (Array.isArray(pdfSrc) ? pdfSrc : [pdfSrc]).filter(Boolean);
+  const base    = `${fileSlug(ownerName)}-${fileSlug(title)}`;
+  const row     = el('div', ['doc-title']);
+
+  const btn = el('button', ['cert-item__name', 'cert-item__name--link']);
+  btn.textContent = title;
+  btn.title       = `Ver diploma: ${title}`;
+  btn.setAttribute('aria-label', `Abrir diploma de ${title}`);
+  btn.addEventListener('click', () => sources.forEach(openPdf));
+
+  const dl = el('button', ['doc-download'], getIcon('download'));
+  dl.title = `Descargar PDF: ${title}`;
+  dl.setAttribute('aria-label', `Descargar PDF de ${title}`);
+  dl.addEventListener('click', () => {
+    sources.forEach((src, i) => {
+      const suffix = sources.length > 1 ? `-${i + 1}` : '';
+      setTimeout(() => downloadPdf(src, `${base}${suffix}.pdf`), i * 400);
+    });
+  });
+
+  row.append(btn, dl);
+  return row;
+}
+
 /**
  * Renders the profile photo element.
  * @param {string} src   - base64 data URL or file path
@@ -208,9 +286,10 @@ export function renderLanguagesCard(languages) {
  * Renders the education card.
  * Supports conditional rendering for items with attachment diplomas.
  * @param {Array<{degree,school,period,pdfSrc}>} education
+ * @param {string} [ownerName]  used in downloaded file names
  * @returns {HTMLElement}
  */
-export function renderEducationCard(education) {
+export function renderEducationCard(education, ownerName = 'cv') {
   const card = el('div', ['sidebar-card']);
   const h2   = el('h2', ['section-label']);
   h2.textContent = 'Educación';
@@ -219,22 +298,9 @@ export function renderEducationCard(education) {
   education.forEach(({ degree, school, period, pdfSrc }) => {
     const item = el('div', ['edu-item']);
 
-    // Degree title: renders as an interactive button if pdfSrc is available
+    // Degree title: clickable (view) + download button if a PDF is available
     if (pdfSrc) {
-      const btn = el('button', ['cert-item__name', 'cert-item__name--link']);
-      btn.textContent = degree;
-      btn.title       = `Ver diploma: ${degree}`;
-      btn.setAttribute('aria-label', `Abrir diploma de ${degree}`);
-      btn.addEventListener('click', () => {
-        const byteStr  = atob(pdfSrc.split(',')[1]);
-        const bytes    = new Uint8Array(byteStr.length);
-        for (let i = 0; i < byteStr.length; i++) bytes[i] = byteStr.charCodeAt(i);
-        const blob     = new Blob([bytes], { type: 'application/pdf' });
-        const blobUrl  = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank', 'noopener');
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
-      });
-      item.appendChild(btn);
+      item.appendChild(renderDocTitle(degree, pdfSrc, ownerName));
     } else {
       item.appendChild(el('div', ['edu-item__degree'], esc(degree)));
     }
@@ -251,11 +317,12 @@ export function renderEducationCard(education) {
 
 /**
  * Renders the certifications card.
- * Each cert name is clickable and opens its PDF in a new tab.
+ * Each cert name opens its PDF in a new tab; a button next to it downloads it.
  * @param {Array<{name,issuer,period,tags,pdfSrc}>} certifications
+ * @param {string} [ownerName]  used in downloaded file names
  * @returns {HTMLElement}
  */
-export function renderCertificationsCard(certifications) {
+export function renderCertificationsCard(certifications, ownerName = 'cv') {
   const card = el('div', ['sidebar-card']);
   const h2   = el('h2', ['section-label']);
   h2.textContent = 'Formación';
@@ -268,30 +335,9 @@ export function renderCertificationsCard(certifications) {
 
     const item = el('div', ['cert-item']);
 
-    // Name — clickable if a PDF is available
+    // Name — clickable (view) + download button if a PDF is available
     if (pdfSrc) {
-      const openPdf = (src) => {
-        const byteStr = atob(src.split(',')[1]);
-        const bytes   = new Uint8Array(byteStr.length);
-        for (let i = 0; i < byteStr.length; i++) bytes[i] = byteStr.charCodeAt(i);
-        const blob    = new Blob([bytes], { type: 'application/pdf' });
-        const blobUrl = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank', 'noopener');
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 10_000);
-      };
-
-      const btn = el('button', ['cert-item__name', 'cert-item__name--link']);
-      btn.textContent = name;
-      btn.title       = `Ver diploma: ${name}`;
-      btn.setAttribute('aria-label', `Abrir diploma de ${name}`);
-      btn.addEventListener('click', () => {
-        if (Array.isArray(pdfSrc)) {
-          pdfSrc.forEach(src => { if (src) openPdf(src); });
-        } else {
-          openPdf(pdfSrc);
-        }
-      });
-      item.appendChild(btn);
+      item.appendChild(renderDocTitle(name, pdfSrc, ownerName));
     } else {
       item.appendChild(el('div', ['cert-item__name'], esc(name)));
     }

@@ -321,6 +321,11 @@
         print-color-adjust: exact;
     }
 
+    /* Botones de descarga: solo en pantalla */
+    .doc-download {
+        display: none !important;
+    }
+
     /* ── 14. Perfil ─────────────────────────────────────────── */
     .profile-note {
         font-size: 8pt !important;
