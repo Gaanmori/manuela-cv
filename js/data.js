@@ -21,7 +21,7 @@ export const CV_DATA = {
     tagline:   'Gestión Operativa · Hostelería · Atención al Cliente',
     location:  'Sagunto, Comunidad Valenciana · España',
     summary:
-        'Más de 9 años en administración, atención al cliente y operaciones. ' +
+        'Más de 10 años en administración, atención al cliente y operaciones. ' +
         'Perfil polivalente, orientado a resultados, con rápida adaptación a ' +
         'entornos multiculturales. Permiso de trabajo en vigor, disponibilidad inmediata.',
   },
