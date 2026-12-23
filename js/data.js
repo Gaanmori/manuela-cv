@@ -35,9 +35,21 @@ export const CV_DATA = {
 
   experience: [
     {
+      id:      'fontestad',
+      year:    '2026',
+      period:  "Oct '26 – Presente",
+      role:    'Operaria de Selección y Clasificación',
+      company: 'Fontestad SA — Museros, España',
+      bullets: [
+        'Control de calidad visual en línea de manipulado de cítricos.',
+        'Selección y clasificación del producto con trabajo continuo y atención al detalle.',
+      ],
+      tags:    ['Control de calidad', 'Manipulado', 'Trabajo en línea'],
+    },
+    {
       id:      'rafa',
       year:    '2026',
-      period:  "May '26 – Presente",
+      period:  "May '26 – Nov '26",
       role:    'Auxiliar de Hostelería — Sala y Caja',
       company: "Restaurante Arrocería CA' RAFA — Canet d'en Berenguer, España",
       bullets: [

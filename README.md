@@ -10,7 +10,7 @@ Este proyecto es una hoja de vida (CV) profesional diseñada como una aplicació
 
 ## 🔗 Versiones de la hoja de vida
 
-Una sola base de datos, cinco versiones. Cada una está pensada para imprimirse en una hoja Letter (Ctrl+P).
+Una sola base de datos, seis versiones. Cada una está pensada para imprimirse en una hoja Letter (Ctrl+P).
 
 | Versión | Enfoque | Enlace |
 |---|---|---|
@@ -18,6 +18,7 @@ Una sola base de datos, cinco versiones. Cada una está pensada para imprimirse 
 | Retail / Cajera | Caja, TPV y supermercado | https://gaanmori.github.io/manuela-cv/?v=retail |
 | Administrativa | Cobros, facturación y gestión documental | https://gaanmori.github.io/manuela-cv/?v=administrativa |
 | Atención al cliente | Ventas, telemarketing y comunicación | https://gaanmori.github.io/manuela-cv/?v=atencion-cliente |
+| Telefonía / Operadoras | Movistar, activaciones, portabilidades y venta | https://gaanmori.github.io/manuela-cv/?v=telefonia |
 | Completa (base) | Todo lo estudiado y trabajado (ocupa 2 hojas) | https://gaanmori.github.io/manuela-cv/?v=completa |
 
 Sin `?v=` (o con un valor desconocido) se muestra la versión de Hostelería. La página no muestra ningún selector de versiones: quien reciba un enlace solo ve esa versión.

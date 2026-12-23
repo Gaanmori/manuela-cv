@@ -40,6 +40,9 @@ export const VERSIONS = {
         'volumen y más de 10 años previos en atención al cliente y administración. Manipuladora ' +
         'de alimentos certificada. Permiso de trabajo en vigor, disponibilidad inmediata.',
     experience: [
+      { id: 'fontestad',
+        bullets: ['Control de calidad visual en línea de manipulado de cítricos.'],
+        tags: ['Control de calidad', 'Manipulado'] },
       'rafa',
       'encuentro',
       { id: 'hycite-admin',
@@ -78,6 +81,9 @@ export const VERSIONS = {
         'inventarios y administración. Permiso de trabajo en vigor, disponibilidad inmediata y ' +
         'vehículo propio.',
     experience: [
+      { id: 'fontestad',
+        bullets: ['Control de calidad visual en línea de manipulado de cítricos.'],
+        tags: ['Control de calidad', 'Manipulado'] },
       { id: 'rafa',
         bullets: [
           'Gestión de caja y TPV, con cobro a clientes y atención directa al público.',
@@ -127,6 +133,9 @@ export const VERSIONS = {
         'gestión. Manejo de Office y Google Workspace. Permiso de trabajo en vigor, ' +
         'disponibilidad inmediata.',
     experience: [
+      { id: 'fontestad',
+        bullets: ['Control de calidad visual en línea de manipulado de cítricos.'],
+        tags: ['Control de calidad', 'Manipulado'] },
       { id: 'rafa',
         bullets: ['Gestión de caja y TPV y coordinación de pedidos en un restaurante.'],
         tags: ['TPV / Caja', 'Organización'] },
@@ -159,6 +168,9 @@ export const VERSIONS = {
         'Comunicación clara y orientación a resultados. Permiso de trabajo en vigor, ' +
         'disponibilidad inmediata.',
     experience: [
+      { id: 'fontestad',
+        bullets: ['Control de calidad visual en línea de manipulado de cítricos.'],
+        tags: ['Control de calidad', 'Manipulado'] },
       { id: 'rafa',
         bullets: [
           'Recepción de comensales y atención directa al cliente.',
@@ -195,6 +207,61 @@ export const VERSIONS = {
     education:      ['bachillerato', 'linguistica'],
     certifications: ['community-manager', 'cajero-super', 'ia'],
     licenses:       false,
+  },
+
+  /* ── Telefonía: distribuidores y tiendas de operadoras ───── */
+  telefonia: {
+    label:   'Telefonía / Operadoras',
+    theme:   'atencion-cliente',
+    tagline: 'Atención al Cliente · Ventas · Gestión Administrativa',
+    summary:
+        'Casi 6 años en Movistar (Colombia) en activaciones, portabilidades, caja, ' +
+        'conciliación de ventas e inventarios, y experiencia en venta telefónica. Atención al ' +
+        'cliente en hostelería y caja/TPV en España. Permiso de trabajo en vigor, ' +
+        'disponibilidad inmediata y vehículo propio.',
+    experience: [
+      { id: 'fontestad',
+        bullets: ['Control de calidad visual en línea de manipulado de cítricos.'],
+        tags: ['Control de calidad', 'Manipulado'] },
+      { id: 'rafa',
+        bullets: [
+          'Atención directa al cliente y gestión de caja y TPV.',
+          'Coordinación de pedidos take away en horas punta.',
+        ],
+        tags: ['Atención al cliente', 'TPV / Caja'] },
+      { id: 'encuentro',
+        bullets: ['Atención al cliente y gestión de caja en entornos de alta afluencia.'],
+        tags: ['Atención al cliente', 'Caja'] },
+      { id: 'hycite-admin',
+        bullets: [
+          'Seguimiento de cobros y cartera de clientes y conciliaciones.',
+          'Coordinación constante con el área comercial.',
+        ],
+        tags: ['Cobros', 'Coordinación comercial', 'Excel'] },
+      { id: 'hycite-tele',
+        bullets: [
+          'Venta telefónica outbound y concertación de citas comerciales.',
+          'Cumplimiento constante de los objetivos de conversión.',
+        ],
+        tags: ['Venta telefónica', 'Outbound', 'Conversión'] },
+      { id: 'movistar-admin',
+        bullets: [
+          'Conciliación de ventas diarias, gestión de caja y control de inventarios.',
+          'Gestión documental y coordinación entre áreas para la entrega de productos y servicios.',
+          'Logro: mejor organización documental, que redujo los tiempos de gestión.',
+        ],
+        tags: ['Ventas', 'Caja / Conciliación', 'Inventarios', 'Portabilidades'] },
+      { id: 'movistar-ops',
+        bullets: [
+          'Gestión de activaciones y portabilidades de líneas.',
+          'Control de inventarios, apoyo en caja y resolución de incidencias con clientes.',
+        ],
+        tags: ['Activaciones', 'Portabilidades', 'Inventarios', 'Incidencias'] },
+    ],
+    skills:         ['atencion', 'venta', 'caja', 'inventarios', 'ofimatica'],
+    education:      ['bachillerato', 'linguistica'],
+    certifications: ['cajero-super', 'community-manager', 'ia'],
+    licenses:       true,
   },
 
   /* ── Completa: base con todo (puede ocupar 2 hojas) ─────── */
